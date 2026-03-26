@@ -1,0 +1,22 @@
+<div class="login-screen">
+  <div class="login-box">
+    <h1 class="logo-text">OXIDIAN</h1>
+    <p>Inicia sesión para continuar</p>
+
+    <div class="input-field">
+      <input type="email" [(ngModel)]="email" placeholder="Correo electrónico">
+    </div>
+
+    <div class="input-field">
+      <input type="password" [(ngModel)]="password" placeholder="Contraseña">
+    </div>
+
+    <button class="btn-primary" (click)="entrar()">ENTRAR</button>
+
+    <div class="register-section">
+      <p>¿No tienes cuenta? 
+        <a (click)="irAlRegistro()" class="link-register">Regístrate aquí</a>
+      </p>
+    </div>
+  </div>
+</div>

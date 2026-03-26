@@ -1,0 +1,137 @@
+<div class="oxidian-landing">
+    <nav class="ox-navbar">
+        <div class="logo">
+            <img src="/img/logo.jpeg" alt="OXIDIAN CAPS" class="nav-logo-img">
+            OXIDIAN <span>CAPS</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#contacto">Contáctanos</a>
+
+            @if (isLoggedIn) {
+            @if (isAdmin) {
+            <button routerLink="/admin" class="btn-auth">PANEL</button>
+            }
+            <button (click)="logout()" class="btn-logout">CERRAR SESIÓN</button>
+            } @else {
+            <button routerLink="/login" class="btn-auth">INICIAR SESIÓN</button>
+            }
+        </div>
+    </nav>
+
+    <header id="inicio" class="section hero-solid">
+        <div class="hero-container">
+            <span class="badge">Diseños Exclusivos 2026</span>
+            <h1>Estilo que se lleva <br> <span class="highlight">en la cabeza</span></h1>
+            <p>Descubre la colección más fresca de gorras urbanas y modernas. Diseños certificados inspirados en
+                artistas.</p>
+            <div class="hero-btns">
+                <a href="#productos" class="btn-orange">Ver productos</a>
+                <a href="#nosotros" class="btn-gray">Conoce más</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="nosotros" class="section">
+        <div class="nosotros-content">
+            <span class="subtitle">NUESTRA HISTORIA</span>
+            <h2>Nosotros</h2>
+            <p>En <strong>OXIDIAN CAPS</strong> nos enfocamos en la venta de gorras exclusivas y de alta calidad con
+                diseños certificados.</p>
+            <div class="cards-info">
+                <div class="info-item">★ Calidad Premium</div>
+                <div class="info-item">🛒 Diseños Exclusivos</div>
+                <div class="info-item">🏆 Estética Urbana</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos" class="section products-bg">
+        <span class="subtitle">Colección 2026</span>
+        <h2>Productos</h2>
+
+        <div class="products-grid">
+            @for (g of gorras; track $index) {
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img [src]="g.imagen_url" [alt]="g.nombre">
+                </div>
+                <h3>{{ g.nombre }}</h3>
+                <div class="stars">★★★★★</div>
+                <p class="price">${{ g.precio }} MXN</p>
+                <button class="btn-buy">Comprar ahora</button>
+            </div>
+            } @empty {
+            <p class="loading-text">Cargando catálogo exclusivo...</p>
+            }
+        </div>
+    </section>
+
+    <section id="instagram-feed-section" class="section">
+        <span class="subtitle">SÍGUENOS EN</span>
+        <h2>Instagram</h2>
+        <div id="insta-feed" class="instagram-grid">
+            @for (foto of fotosInstagram; track foto.id) {
+            <a [href]="foto.permalink" target="_blank" class="insta-card">
+                <img [src]="foto.media_url" [alt]="foto.caption || 'Oxidian Post'">
+            </a>
+            } @empty {
+            <p class="loading-text">Cargando feed de Instagram...</p>
+            }
+        </div>
+    </section>
+
+    <section id="testimonios" class="section">
+        <div class="nosotros-content">
+            <span class="subtitle">LO QUE DICEN DE NOSOTROS</span>
+            <h2>Testimonios</h2>
+            <p>Nuestros clientes respaldan la calidad de cada entrega.</p>
+            <div class="cards-info">
+                <div class="info-item">"La calidad de la tela es increíble." <br><strong>- Raymundo</strong></div>
+                <div class="info-item">"El diseño de Natanael Cano está durísimo. " <br><strong>- Uziel</strong></div>
+                <div class="info-item">"Súper recomendados, llegó rápido a Córdoba." <br><strong>- Arturo</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="ox-footer">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <div class="footer-logo-container">
+                    <img src="img/logo.jpeg" alt="Logo Footer" class="footer-logo-img" style="height: 40px;">
+                    <h3 style="margin: 0;">OXIDIAN CAPS</h3>
+                </div>
+                <p>Tienda de gorras creada para el diseño y fabricación con estilo y calidad.</p>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contáctenos</h4>
+                <p>📍 Córdoba, Veracruz</p>
+                <p>📞 (271) 263-0555</p>
+            </div>
+
+            <div class="footer-socials">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/522712630555" target="_blank" class="social-link"><i
+                            class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-map">
+                <h4>Ubícanos</h4>
+                <div class="map-frame">
+                    <iframe width="100%" height="150" style="border:0" loading="lazy" allowfullscreen
+                        src="https://maps.google.com/maps?q=18.890833,-96.933028&hl=es&z=15&output=embed">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>

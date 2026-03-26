@@ -1,0 +1,44 @@
+<div class="main-container">
+    <div class="registro-card">
+        <div class="header">
+            <img src="/img/logo.jpeg" alt="Logo"
+                class="logo-mini">
+            <h1>Únete a la Familia</h1>
+            <p>Crea tu cuenta en Oxidian Caps</p>
+        </div>
+
+        <form (submit)="onRegistro()" #registroForm="ngForm">
+            <div class="input-group">
+                <label>Nombre Completo</label>
+                <input type="text" [(ngModel)]="newUser.nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Apellido Paterno</label>
+                    <input type="text" [(ngModel)]="newUser.appaterno" name="appaterno" placeholder="Apellido" required>
+                </div>
+                <div class="input-group">
+                    <label>Teléfono</label>
+                    <input type="text" [(ngModel)]="newUser.telefono" name="telefono" placeholder="55 1234 5678">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Correo Electrónico</label>
+                <input type="email" [(ngModel)]="newUser.email" name="email" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" [(ngModel)]="newUser.password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-registro">CREAR CUENTA</button>
+
+            <p class="footer-text">
+                ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión aquí</a>
+            </p>
+        </form>
+    </div>
+</div>

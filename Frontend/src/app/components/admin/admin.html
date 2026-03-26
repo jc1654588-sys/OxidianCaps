@@ -1,0 +1,381 @@
+<div class="admin-layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>OXIDIAN <span>CAPS</span></h2>
+        </div>
+        <nav>
+            <button class="nav-item" [class.active]="seccionActual === 'productos'"
+                (click)="cambiarSeccion('productos')">
+                📦 Productos
+            </button>
+            <button class="nav-item" [class.active]="seccionActual === 'ordenes'"
+                (click)="cambiarSeccion('ordenes')">
+                🛒 Órdenes
+            </button>
+            <button class="nav-item" [class.active]="seccionActual === 'usuarios'" (click)="cambiarSeccion('usuarios')">
+                👥 Usuarios
+            </button>
+            <button class="nav-item" [class.active]="seccionActual === 'proveedores'"
+                (click)="cambiarSeccion('proveedores')">
+                🚚 Proveedores
+            </button>
+            <button class="nav-item" [class.active]="seccionActual === 'reportes'"
+                (click)="cambiarSeccion('reportes')">
+                📊 Reportes
+            </button>
+            <button (click)="logout()" class="nav-item logout">Cerrar Sesión</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1>Panel de Administración</h1>
+            <div class="user-info">Administrador: {{adminName}}</div>
+        </header>
+
+        @if (seccionActual === 'productos') {
+        <section class="dashboard-card">
+            <div class="header-actions">
+                <h3>Gestión de Gorras</h3>
+                <button class="btn-primary" (click)="abrirModalNuevo()">+ Nueva Gorra</button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (g of gorras; track g.id_gorra) {
+                        <tr>
+                            <td><img [src]="g.imagen_url" class="img-thumb" alt="gorra"></td>
+                            <td>{{ g.nombre }}</td>
+                            <td>${{ g.precio }}</td>
+                            <td>{{ g.stock }} pz</td>
+                            <td>
+                                <button class="btn-edit" (click)="editar(g)">✏️</button>
+                                <button class="btn-delete" (click)="borrar(g.id_gorra)">🗑️</button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px;">No hay gorras registradas.</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        }
+
+        @if (seccionActual === 'ordenes') {
+        <section class="dashboard-card">
+            <div class="header-actions">
+                <h3>Historial de Pedidos</h3>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (o of ordenes; track o.id_orden) {
+                        <tr>
+                            <td><strong>{{ o.folio }}</strong></td>
+                            <td>{{ o.cliente_nombre }}</td>
+                            <td>{{ o.fecha_pedido | date:'shortDate' }}</td>
+                            <td style="color: #2ecc71; font-weight: bold;">${{ o.total }}</td>
+                            <td>
+                                <span class="badge" 
+                                    [style.background]="o.estado === 'pendiente' ? '#f39c12' : '#27ae60'"
+                                    style="color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; text-transform: uppercase;">
+                                    {{ o.estado }}
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-edit" (click)="verDetalleOrden(o)">👁️ Ver</button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px;">No hay órdenes registradas.</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        }
+
+        @if (seccionActual === 'usuarios') {
+        <section class="dashboard-card">
+            <div class="header-actions">
+                <h3>Gestión de Usuarios</h3>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (u of usuarios; track u.id_usuario) {
+                        <tr>
+                            <td>#{{ u.id_usuario }}</td>
+                            <td>{{ u.nombre }}</td>
+                            <td>{{ u.email }}</td>
+                            <td>
+                                <span class="badge" [style.background]="u.rol === 'admin' ? '#e74c3c' : '#3498db'"
+                                    style="color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    {{ u.rol }}
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-delete" (click)="borrarUsuario(u.id_usuario)">🗑️ Eliminar</button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px;">No hay usuarios registrados.</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        }
+
+        @if (seccionActual === 'proveedores') {
+        <section class="dashboard-card">
+            <div class="header-actions">
+                <h3>Gestión de Proveedores</h3>
+                <button class="btn-primary" (click)="abrirModalProveedor()">+ Nuevo Proveedor</button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Empresa</th>
+                            <th>RFC</th>
+                            <th>Contacto</th>
+                            <th>Ciudad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (p of proveedores; track p.id_proveedor) {
+                        <tr>
+                            <td><strong>{{ p.nombre_empresa }}</strong></td>
+                            <td>{{ p.rfc }}</td>
+                            <td>{{ p.nombre_contacto }}<br><small>{{ p.telefono }}</small></td>
+                            <td>{{ p.ciudad }}, {{ p.estado }}</td>
+                            <td>
+                                <button class="btn-edit" (click)="editarProveedor(p)">✏️</button>
+                                <button class="btn-delete" (click)="borrarProveedor(p.id_proveedor)">🗑️</button>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px;">No hay proveedores registrados.</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        }
+
+        @if (seccionActual === 'reportes') {
+        <section class="dashboard-card">
+            <div class="header-actions">
+                <h3>Reportes Estratégicos</h3>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                
+                <div>
+                    <div class="header-actions" style="margin-bottom: 10px;">
+                        <h4 style="color: #e74c3c;">📦 Stock Crítico</h4>
+                        <button class="btn-primary" (click)="exportarExcel(datosInventario, 'Stock_Bajo')" style="background-color: #27ae60; font-size: 12px;">Excel</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (i of datosInventario; track i.nombre_gorra) {
+                                <tr>
+                                    <td>{{ i.nombre_gorra }}</td>
+                                    <td style="color: #e74c3c; font-weight: bold;">{{ i.stock }} pz</td>
+                                </tr>
+                                } @empty {
+                                <tr><td colspan="2" style="text-align: center;">Sin alertas de stock.</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="header-actions" style="margin-bottom: 10px;">
+                        <h4 style="color: #3498db;">🏆 Clientes VIP</h4>
+                        <button class="btn-primary" (click)="exportarExcel(datosClientes, 'Clientes_VIP')" style="background-color: #27ae60; font-size: 12px;">Excel</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Inversión</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (c of datosClientes; track c.nombre_cliente) {
+                                <tr>
+                                    <td>{{ c.nombre_cliente }}</td>
+                                    <td style="color: #2ecc71; font-weight: bold;">${{ c.total_gastado }}</td>
+                                </tr>
+                                } @empty {
+                                <tr><td colspan="2" style="text-align: center;">Sin datos.</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        }
+    </main>
+
+    @if (mostrarFormulario) {
+    <div class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    {{ seccionActual === 'productos' ? (editando ? 'Editar Gorra' : 'Nueva Gorra') : (editando ? 'Editar Proveedor' : 'Nuevo Proveedor') }}
+                </h2>
+                <button class="btn-close" (click)="mostrarFormulario = false">&times;</button>
+            </div>
+
+            @if (seccionActual === 'productos') {
+            <form (ngSubmit)="guardarGorra()">
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" [(ngModel)]="nuevaGorra.nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea [(ngModel)]="nuevaGorra.descripcion" name="descripcion"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Precio ($)</label>
+                        <input type="number" [(ngModel)]="nuevaGorra.precio" name="precio" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" [(ngModel)]="nuevaGorra.stock" name="stock" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>URL Imagen</label>
+                    <input type="text" [(ngModel)]="nuevaGorra.imagen_url" name="imagen_url">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" (click)="mostrarFormulario = false">Cancelar</button>
+                    <button type="submit" class="btn-save">Guardar</button>
+                </div>
+            </form>
+            }
+
+            @if (seccionActual === 'proveedores') {
+            <form (ngSubmit)="guardarProveedor()">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Empresa</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.nombre_empresa" name="empresa" required>
+                    </div>
+                    <div class="form-group">
+                        <label>RFC</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.rfc" name="rfc" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contacto</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.nombre_contacto" name="contacto" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.telefono" name="telefono" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Calle</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.calle" name="calle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.numero" name="num" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Colonia</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.colonia" name="col" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ciudad</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.ciudad" name="ciu" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <input type="text" [(ngModel)]="nuevoProveedor.estado" name="est" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CP</label>
+                        <input type="number" [(ngModel)]="nuevoProveedor.cp" name="cp" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" (click)="mostrarFormulario = false">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-save">
+                        Guardar Proveedor
+                    </button>
+                </div>
+            </form>
+            }
+        </div>
+    </div>
+    }
+</div>
